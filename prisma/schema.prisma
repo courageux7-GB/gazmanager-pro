@@ -1,0 +1,359 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  SUPER_ADMIN
+  MANAGER
+  SUPERVISOR
+}
+
+enum GasSaleType {
+  RECHARGE
+  NEW_BOTTLE
+}
+
+enum MovementType {
+  IN
+  OUT
+  ADJUSTMENT
+}
+
+enum PurchaseStatus {
+  ORDERED
+  RECEIVED
+  CANCELLED
+}
+
+enum TransferStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model User {
+  id             Int             @id @default(autoincrement())
+  name           String          @db.VarChar(255)
+  email          String          @unique @db.VarChar(255)
+  password       String          @db.VarChar(255)
+  role           Role            @default(MANAGER)
+  shopId         Int?            @map("shop_id")
+  shop           Shop?           @relation("ShopStaff", fields: [shopId], references: [id], onDelete: SetNull)
+  managedShops   Shop[]          @relation("ShopManager")
+  gasSales       GasSale[]
+  accessorySales AccessorySale[]
+  purchases      Purchase[]
+  expenses       Expense[]
+  stockMovements StockMovement[]
+  audits         PhysicalAudit[]
+  notifications  Notification[]
+  createdAt      DateTime        @default(now()) @map("created_at")
+  updatedAt      DateTime        @updatedAt @map("updated_at")
+
+  @@index([shopId])
+  @@map("users")
+}
+
+model Shop {
+  id                Int             @id @default(autoincrement())
+  name              String          @db.VarChar(255)
+  location          String?         @db.VarChar(255)
+  phone             String?         @db.VarChar(50)
+  isActive          Boolean         @default(true) @map("is_active")
+  managerId         Int?            @map("manager_id")
+  manager           User?           @relation("ShopManager", fields: [managerId], references: [id], onDelete: SetNull)
+  staff             User[]          @relation("ShopStaff")
+  gasStocks         GasStock[]
+  gasSales          GasSale[]
+  accessorySales    AccessorySale[]
+  purchases         Purchase[]
+  expenses          Expense[]
+  stockMovements    StockMovement[]
+  audits            PhysicalAudit[]
+  outgoingTransfers Transfer[]      @relation("FromShop")
+  incomingTransfers Transfer[]      @relation("ToShop")
+  createdAt         DateTime        @default(now()) @map("created_at")
+  updatedAt         DateTime        @updatedAt @map("updated_at")
+
+  @@index([managerId])
+  @@map("shops")
+}
+
+model Brand {
+  id             Int             @id @default(autoincrement())
+  name           String          @unique @db.VarChar(120)
+  isActive       Boolean         @default(true) @map("is_active")
+  priceGrids     PriceGrid[]
+  gasStocks      GasStock[]
+  gasSales       GasSale[]
+  purchases      Purchase[]
+  stockMovements StockMovement[]
+  audits         PhysicalAudit[]
+  transfers      Transfer[]
+  createdAt      DateTime        @default(now()) @map("created_at")
+  updatedAt      DateTime        @updatedAt @map("updated_at")
+
+  @@map("brands")
+}
+
+model BottleFormat {
+  id             Int             @id @default(autoincrement())
+  label          String          @unique @db.VarChar(80)
+  weightKg       Decimal         @map("weight_kg") @db.Decimal(6, 2)
+  isActive       Boolean         @default(true) @map("is_active")
+  priceGrids     PriceGrid[]
+  gasStocks      GasStock[]
+  gasSales       GasSale[]
+  purchases      Purchase[]
+  stockMovements StockMovement[]
+  audits         PhysicalAudit[]
+  transfers      Transfer[]
+  createdAt      DateTime        @default(now()) @map("created_at")
+  updatedAt      DateTime        @updatedAt @map("updated_at")
+
+  @@map("bottle_formats")
+}
+
+model PriceGrid {
+  id             Int          @id @default(autoincrement())
+  brandId        Int          @map("brand_id")
+  formatId       Int          @map("format_id")
+  rechargePrice  Decimal      @map("recharge_price") @db.Decimal(10, 2)
+  newBottlePrice Decimal      @map("new_bottle_price") @db.Decimal(10, 2)
+  costPrice      Decimal      @default(0) @map("cost_price") @db.Decimal(10, 2)
+  brand          Brand        @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  format         BottleFormat @relation(fields: [formatId], references: [id], onDelete: Cascade)
+  createdAt      DateTime     @default(now()) @map("created_at")
+  updatedAt      DateTime     @updatedAt @map("updated_at")
+
+  @@unique([brandId, formatId])
+  @@index([formatId])
+  @@map("price_grids")
+}
+
+model Supplier {
+  id        Int        @id @default(autoincrement())
+  name      String     @db.VarChar(255)
+  contact   String?    @db.VarChar(255)
+  address   String?    @db.VarChar(255)
+  purchases Purchase[]
+  createdAt DateTime   @default(now()) @map("created_at")
+  updatedAt DateTime   @updatedAt @map("updated_at")
+
+  @@map("suppliers")
+}
+
+model GasStock {
+  id             Int          @id @default(autoincrement())
+  shopId         Int          @map("shop_id")
+  brandId        Int          @map("brand_id")
+  formatId       Int          @map("format_id")
+  fullQuantity   Int          @default(0) @map("full_quantity")
+  emptyQuantity  Int          @default(0) @map("empty_quantity")
+  alertThreshold Int          @default(5) @map("alert_threshold")
+  shop           Shop         @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  brand          Brand        @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  format         BottleFormat @relation(fields: [formatId], references: [id], onDelete: Cascade)
+  createdAt      DateTime     @default(now()) @map("created_at")
+  updatedAt      DateTime     @updatedAt @map("updated_at")
+
+  @@unique([shopId, brandId, formatId])
+  @@index([brandId])
+  @@index([formatId])
+  @@map("gas_stocks")
+}
+
+model StockMovement {
+  id            Int          @id @default(autoincrement())
+  shopId        Int          @map("shop_id")
+  brandId       Int          @map("brand_id")
+  formatId      Int          @map("format_id")
+  userId        Int          @map("user_id")
+  type          MovementType
+  fullDelta     Int          @default(0) @map("full_delta")
+  emptyDelta    Int          @default(0) @map("empty_delta")
+  reason        String       @db.VarChar(500)
+  referenceType String?      @map("reference_type") @db.VarChar(60)
+  referenceId   Int?         @map("reference_id")
+  shop          Shop         @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  brand         Brand        @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  format        BottleFormat @relation(fields: [formatId], references: [id], onDelete: Cascade)
+  user          User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt     DateTime     @default(now()) @map("created_at")
+
+  @@index([shopId])
+  @@index([brandId, formatId])
+  @@index([createdAt])
+  @@map("stock_movements")
+}
+
+model GasSale {
+  id            Int          @id @default(autoincrement())
+  receiptNumber String       @unique @map("receipt_number") @db.VarChar(60)
+  shopId        Int          @map("shop_id")
+  brandId       Int          @map("brand_id")
+  formatId      Int          @map("format_id")
+  userId        Int          @map("user_id")
+  saleType      GasSaleType  @map("sale_type")
+  quantity      Int
+  unitPrice     Decimal      @map("unit_price") @db.Decimal(10, 2)
+  totalPrice    Decimal      @map("total_price") @db.Decimal(10, 2)
+  profit        Decimal      @default(0) @db.Decimal(10, 2)
+  customerName  String?      @map("customer_name") @db.VarChar(255)
+  shop          Shop         @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  brand         Brand        @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  format        BottleFormat @relation(fields: [formatId], references: [id], onDelete: Cascade)
+  user          User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt     DateTime     @default(now()) @map("created_at")
+  updatedAt     DateTime     @updatedAt @map("updated_at")
+
+  @@index([shopId])
+  @@index([brandId, formatId])
+  @@index([createdAt])
+  @@map("gas_sales")
+}
+
+model Accessory {
+  id             Int             @id @default(autoincrement())
+  name           String          @unique @db.VarChar(255)
+  category       String          @default("Accessoire") @db.VarChar(120)
+  price          Decimal         @db.Decimal(10, 2)
+  costPrice      Decimal         @default(0) @map("cost_price") @db.Decimal(10, 2)
+  stockQuantity  Int             @default(0) @map("stock_quantity")
+  alertThreshold Int             @default(5) @map("alert_threshold")
+  isActive       Boolean         @default(true) @map("is_active")
+  sales          AccessorySale[]
+  createdAt      DateTime        @default(now()) @map("created_at")
+  updatedAt      DateTime        @updatedAt @map("updated_at")
+
+  @@map("accessories")
+}
+
+model AccessorySale {
+  id            Int       @id @default(autoincrement())
+  receiptNumber String    @unique @map("receipt_number") @db.VarChar(60)
+  shopId        Int       @map("shop_id")
+  accessoryId   Int       @map("accessory_id")
+  userId        Int       @map("user_id")
+  quantity      Int
+  unitPrice     Decimal   @map("unit_price") @db.Decimal(10, 2)
+  totalPrice    Decimal   @map("total_price") @db.Decimal(10, 2)
+  profit        Decimal   @default(0) @db.Decimal(10, 2)
+  customerName  String?   @map("customer_name") @db.VarChar(255)
+  shop          Shop      @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  accessory     Accessory @relation(fields: [accessoryId], references: [id], onDelete: Cascade)
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt     DateTime  @default(now()) @map("created_at")
+
+  @@index([shopId])
+  @@index([accessoryId])
+  @@index([createdAt])
+  @@map("accessory_sales")
+}
+
+model Purchase {
+  id           Int            @id @default(autoincrement())
+  supplierId   Int            @map("supplier_id")
+  shopId       Int            @map("shop_id")
+  brandId      Int            @map("brand_id")
+  formatId     Int            @map("format_id")
+  userId       Int            @map("user_id")
+  quantity     Int
+  unitCost     Decimal        @default(0) @map("unit_cost") @db.Decimal(10, 2)
+  totalCost    Decimal        @default(0) @map("total_cost") @db.Decimal(10, 2)
+  status       PurchaseStatus @default(RECEIVED)
+  deliveryDate DateTime       @map("delivery_date")
+  supplier     Supplier       @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+  shop         Shop           @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  brand        Brand          @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  format       BottleFormat   @relation(fields: [formatId], references: [id], onDelete: Cascade)
+  user         User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt    DateTime       @default(now()) @map("created_at")
+  updatedAt    DateTime       @updatedAt @map("updated_at")
+
+  @@index([supplierId])
+  @@index([shopId])
+  @@index([status])
+  @@map("purchases")
+}
+
+model Expense {
+  id          Int      @id @default(autoincrement())
+  shopId      Int      @map("shop_id")
+  userId      Int      @map("user_id")
+  category    String   @db.VarChar(120)
+  description String   @db.VarChar(500)
+  amount      Decimal  @db.Decimal(10, 2)
+  expenseDate DateTime @map("expense_date")
+  shop        Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@index([shopId])
+  @@index([expenseDate])
+  @@map("expenses")
+}
+
+model PhysicalAudit {
+  id               Int          @id @default(autoincrement())
+  shopId           Int          @map("shop_id")
+  brandId          Int          @map("brand_id")
+  formatId         Int          @map("format_id")
+  userId           Int          @map("user_id")
+  theoreticalFull  Int          @map("theoretical_full")
+  theoreticalEmpty Int          @map("theoretical_empty")
+  physicalFull     Int          @map("physical_full")
+  physicalEmpty    Int          @map("physical_empty")
+  fullDiscrepancy  Int          @map("full_discrepancy")
+  emptyDiscrepancy Int          @map("empty_discrepancy")
+  notes            String?      @db.Text
+  shop             Shop         @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  brand            Brand        @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  format           BottleFormat @relation(fields: [formatId], references: [id], onDelete: Cascade)
+  user             User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt        DateTime     @default(now()) @map("created_at")
+
+  @@index([shopId])
+  @@index([createdAt])
+  @@map("physical_audits")
+}
+
+model Transfer {
+  id         Int            @id @default(autoincrement())
+  brandId    Int            @map("brand_id")
+  formatId   Int            @map("format_id")
+  fromShopId Int            @map("from_shop_id")
+  toShopId   Int            @map("to_shop_id")
+  quantity   Int
+  status     TransferStatus @default(PENDING)
+  brand      Brand          @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  format     BottleFormat   @relation(fields: [formatId], references: [id], onDelete: Cascade)
+  fromShop   Shop           @relation("FromShop", fields: [fromShopId], references: [id], onDelete: Cascade)
+  toShop     Shop           @relation("ToShop", fields: [toShopId], references: [id], onDelete: Cascade)
+  createdAt  DateTime       @default(now()) @map("created_at")
+  updatedAt  DateTime       @updatedAt @map("updated_at")
+
+  @@index([fromShopId])
+  @@index([toShopId])
+  @@index([status])
+  @@map("transfers")
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    Int       @map("user_id")
+  title     String    @db.VarChar(255)
+  message   String    @db.Text
+  type      String    @default("info") @db.VarChar(50)
+  readAt    DateTime? @map("read_at")
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  @@index([userId, readAt])
+  @@map("notifications")
+}
