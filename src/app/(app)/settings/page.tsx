@@ -72,14 +72,7 @@ export default function SettingsPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
-          Paramétrage Réseau (Référentiel)
-        </h1>
-        <p className="text-sm text-slate-500 mt-0.5">
-          Gestion globale des boutiques, marques de gaz, formats, grilles tarifaires et fournisseurs.
-        </p>
-      </div>
+      <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Paramétrage</h1>
 
       <div className="flex flex-wrap gap-1.5 rounded-xl bg-slate-200/70 p-1 w-fit">
         {[

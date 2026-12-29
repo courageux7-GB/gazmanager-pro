@@ -132,12 +132,7 @@ export default function AuditsPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Audits Physiques</h1>
-          <p className="text-sm text-slate-500 mt-0.5">
-            Comptage terrain (bouteilles pleines & vides), calcul des écarts et alerte automatique aux Super Admins.
-          </p>
-        </div>
+        <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Audits Physiques</h1>
 
         <div className="flex flex-wrap items-center gap-2">
           <button
@@ -146,7 +141,7 @@ export default function AuditsPage() {
             className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 px-3 py-2 text-xs font-medium text-slate-700 cursor-pointer"
           >
             <FileDown className="h-4 w-4 text-red-600" />
-            Historique PDF (Paysage)
+            Historique PDF
           </button>
           <button
             type="button"
@@ -285,8 +280,7 @@ export default function AuditsPage() {
       <Modal
         open={modalOpen}
         onClose={() => setModalOpen(false)}
-        title="Saisir un comptage physique"
-        description="Les écarts face au stock théorique seront calculés automatiquement et notifiés aux Super Administrateurs."
+        title="Nouvel audit physique"
       >
         <form onSubmit={handleCreate} className="space-y-4">
           {error && (

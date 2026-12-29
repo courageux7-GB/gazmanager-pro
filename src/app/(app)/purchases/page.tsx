@@ -127,14 +127,7 @@ export default function PurchasesPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
-            Approvisionnements (Achats)
-          </h1>
-          <p className="text-sm text-slate-500 mt-0.5">
-            Achats fournisseurs avec incrémentation automatique des bouteilles pleines et journal d&apos;entrée.
-          </p>
-        </div>
+        <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Approvisionnements</h1>
 
         <div className="flex items-center gap-2">
           <button
@@ -344,8 +337,8 @@ export default function PurchasesPage() {
               onChange={(e) => setStatus(e.target.value as "ORDERED" | "RECEIVED")}
               className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
             >
-              <option value="RECEIVED">Réceptionné (alimente le stock immédiatement)</option>
-              <option value="ORDERED">En attente de livraison</option>
+              <option value="RECEIVED">Réceptionné</option>
+              <option value="ORDERED">En attente</option>
             </select>
           </div>
           <div className="flex justify-end gap-2 pt-2">

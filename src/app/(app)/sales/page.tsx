@@ -234,12 +234,7 @@ export default function GasSalesPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Ventes de Gaz</h1>
-          <p className="text-sm text-slate-500 mt-0.5">
-            Ventes de recharges et nouvelles bouteilles avec reçus PDF automatiques.
-          </p>
-        </div>
+        <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Ventes de Gaz</h1>
 
         <div className="flex flex-wrap items-center gap-2">
           <button
@@ -438,8 +433,7 @@ export default function GasSalesPage() {
       <Modal
         open={createOpen}
         onClose={() => setCreateOpen(false)}
-        title="Enregistrer une vente de gaz"
-        description="Le reçu PDF est téléchargé automatiquement après validation."
+        title="Nouvelle vente de gaz"
       >
         <form onSubmit={handleCreate} className="space-y-4">
           {error && (
@@ -507,8 +501,8 @@ export default function GasSalesPage() {
                 onChange={(e) => setFormSaleType(e.target.value as "RECHARGE" | "NEW_BOTTLE")}
                 className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
               >
-                <option value="RECHARGE">Recharge (pleine -1, vide +1)</option>
-                <option value="NEW_BOTTLE">Nouvelle bouteille (pleine -1)</option>
+                <option value="RECHARGE">Recharge</option>
+                <option value="NEW_BOTTLE">Nouvelle bouteille</option>
               </select>
             </div>
             <div>
@@ -569,8 +563,7 @@ export default function GasSalesPage() {
       <Modal
         open={!!editing}
         onClose={() => setEditing(null)}
-        title={`Corriger la vente ${editing?.receiptNumber ?? ""}`}
-        description="Le stock sera automatiquement réajusté et journalisé."
+        title={`Corriger ${editing?.receiptNumber ?? ""}`}
       >
         <form onSubmit={handleEdit} className="space-y-4">
           {error && (

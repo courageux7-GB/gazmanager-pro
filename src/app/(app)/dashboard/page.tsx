@@ -10,7 +10,6 @@ import {
   FileDown,
   RefreshCw,
   Package,
-  ClipboardCheck,
 } from "lucide-react";
 import { formatCurrency, formatDate } from "@/lib/format";
 import { downloadDailyReportPdf } from "@/lib/exports";
@@ -160,9 +159,6 @@ export default function DashboardPage() {
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Tableau de bord</h1>
-          <p className="text-sm text-slate-500 mt-0.5">
-            Pilotage financier journalier (gaz + accessoires), dépenses et alertes de stock.
-          </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -252,7 +248,7 @@ export default function DashboardPage() {
           >
             {formatCurrency(data.kpis.netBalance)}
           </p>
-          <p className="text-xs text-slate-500 mt-1">Recettes journalières moins dépenses</p>
+          <p className="text-xs text-slate-500 mt-1">CA − Dépenses</p>
         </div>
 
         <Link
@@ -285,22 +281,16 @@ export default function DashboardPage() {
       {/* Graphique 7j + Alertes Stock Bas */}
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
         <div className="xl:col-span-2 rounded-2xl bg-white border border-slate-200 p-5 shadow-xs">
-          <h2 className="text-base font-semibold text-slate-900">
-            Évolution des ventes (7 derniers jours)
+          <h2 className="text-base font-semibold text-slate-900 mb-4">
+            Évolution des ventes (7 jours)
           </h2>
-          <p className="text-xs text-slate-500 mb-4">
-            Chiffre d&apos;affaires cumulé : gaz domestique et accessoires
-          </p>
           <SalesChart labels={data.salesChart.labels} series={data.salesChart.series} />
         </div>
 
         <div className="rounded-2xl bg-white border border-slate-200 p-5 shadow-xs flex flex-col justify-between">
           <div>
-            <div className="flex items-start justify-between gap-2 mb-4">
-              <div>
-                <h2 className="text-base font-semibold text-slate-900">Alertes de stock</h2>
-                <p className="text-xs text-slate-500">Stock plein inférieur ou égal au seuil</p>
-              </div>
+            <div className="flex items-center justify-between gap-2 mb-4">
+              <h2 className="text-base font-semibold text-slate-900">Alertes de stock</h2>
               <span
                 className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold ${
                   data.kpis.lowStockAlertsCount > 0
@@ -315,7 +305,7 @@ export default function DashboardPage() {
 
             {data.lowGasStocks.length === 0 && data.lowAccessories.length === 0 ? (
               <div className="rounded-xl bg-emerald-50/70 border border-emerald-100 p-6 text-center text-xs text-emerald-700 font-medium">
-                Tous les niveaux de stock sont conformes aux seuils définis.
+                Aucune alerte active.
               </div>
             ) : (
               <div className="space-y-3 max-h-72 overflow-y-auto pr-1">
@@ -398,29 +388,6 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* Synthèse rapide */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="rounded-2xl bg-white border border-slate-200 p-5 shadow-xs flex items-center justify-between">
-          <div>
-            <p className="text-xs font-semibold uppercase text-slate-500">Ventes Gaz Aujourd&apos;hui</p>
-            <p className="text-lg font-bold text-slate-900 mt-1">
-              {data.kpis.gasSalesCount} vente(s) — {formatCurrency(data.kpis.gasSalesTotal)}
-            </p>
-          </div>
-          <Link href="/sales" className="text-xs font-semibold text-blue-600 hover:underline">
-            Ouvrir
-          </Link>
-        </div>
-        <div className="rounded-2xl bg-white border border-slate-200 p-5 shadow-xs flex items-center justify-between">
-          <div>
-            <p className="text-xs font-semibold uppercase text-slate-500">Audits Physiques</p>
-            <p className="text-lg font-bold text-slate-900 mt-1">
-              {data.kpis.auditsToday} contrôle(s) effectué(s) aujourd&apos;hui
-            </p>
-          </div>
-          <ClipboardCheck className="h-5 w-5 text-blue-600" />
-        </div>
-      </div>
     </div>
   );
 }

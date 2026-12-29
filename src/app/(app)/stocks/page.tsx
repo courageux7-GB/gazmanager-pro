@@ -165,14 +165,9 @@ export default function StocksPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
-            Stocks & Mouvements
-          </h1>
-          <p className="text-sm text-slate-500 mt-0.5">
-            Suivi temps réel des bouteilles pleines, vides, seuils d&apos;alerte et journal complet.
-          </p>
-        </div>
+        <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
+          Stocks &amp; Mouvements
+        </h1>
 
         <div className="flex flex-wrap items-center gap-2">
           <button
@@ -397,9 +392,8 @@ export default function StocksPage() {
         title={
           editing
             ? `Ajuster — ${editing.shop.name} (${editing.brand.name} ${editing.format.label})`
-            : "Initialiser un stock de gaz"
+            : "Initialiser un stock"
         }
-        description="Tout ajustement manuel est enregistré dans le journal des mouvements."
       >
         <form onSubmit={handleSubmit} className="space-y-4">
           {error && (

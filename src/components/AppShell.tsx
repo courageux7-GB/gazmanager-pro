@@ -284,10 +284,9 @@ export function AppShell({
             </button>
             <div className="min-w-0">
               <p className="text-sm font-semibold text-slate-900 truncate">
-                GazManager Pro — Réseau Multi-Boutiques
-              </p>
-              <p className="text-xs text-slate-500 hidden sm:block">
-                Connecté en tant que {ROLE_LABEL[user.role]}
+                {NAV_GROUPS.flatMap((g) => g.items).find(
+                  (i) => pathname === i.href || pathname.startsWith(`${i.href}/`)
+                )?.label ?? "GazManager Pro"}
               </p>
             </div>
           </div>

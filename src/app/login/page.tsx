@@ -54,35 +54,16 @@ export default function LoginPage() {
           </div>
         </div>
 
-        <div className="relative z-10 max-w-md space-y-6">
+        <div className="relative z-10 max-w-md space-y-4">
           <h1 className="text-3xl font-bold leading-tight tracking-tight">
-            Pilotez ventes, stocks pleines/vides, dépenses et audits terrain.
+            Gestion multi-boutiques de gaz, simple et en temps réel.
           </h1>
-          <p className="text-slate-300 text-sm leading-relaxed">
-            Plateforme centralisée pour la distribution de gaz domestique et d&apos;accessoires :
-            reçus clients instantanés, traçabilité complète des mouvements, audits physiques
-            avec alertes automatiques et rapports journaliers PDF.
+          <p className="text-slate-300 text-sm">
+            Ventes, stocks pleines &amp; vides, approvisionnements, dépenses et audits terrain.
           </p>
-
-          <div className="grid grid-cols-2 gap-4 pt-2">
-            <div className="rounded-xl border border-white/10 bg-white/5 p-4">
-              <p className="text-xs font-medium text-blue-300">Stocks Pleines & Vides</p>
-              <p className="text-sm text-slate-200 mt-1">
-                Seuils configurables et journal complet des mouvements.
-              </p>
-            </div>
-            <div className="rounded-xl border border-white/10 bg-white/5 p-4">
-              <p className="text-xs font-medium text-emerald-300">Audits & Reçus PDF</p>
-              <p className="text-sm text-slate-200 mt-1">
-                Contrôle des écarts terrain et rapports financiers instantanés.
-              </p>
-            </div>
-          </div>
         </div>
 
-        <p className="relative z-10 text-xs text-slate-400">
-          GazManager Pro — Gestion Multi-Boutiques de Distribution de Gaz
-        </p>
+        <p className="relative z-10 text-xs text-slate-500">GazManager Pro</p>
       </div>
 
       <div className="flex-1 flex items-center justify-center p-6 sm:p-10">
@@ -100,9 +81,6 @@ export default function LoginPage() {
           <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-7 sm:p-8">
             <div className="mb-6">
               <h2 className="text-2xl font-bold text-slate-900 tracking-tight">Connexion</h2>
-              <p className="text-sm text-slate-500 mt-1">
-                Accédez à votre espace sécurisé selon votre rôle.
-              </p>
             </div>
 
             {error && (

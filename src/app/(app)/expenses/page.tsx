@@ -123,12 +123,11 @@ export default function ExpensesPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
+        <div className="flex items-center gap-3">
           <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Dépenses</h1>
-          <p className="text-sm text-slate-500 mt-0.5">
-            Suivi catégorisé des charges par boutique (total affiché :{" "}
-            <strong className="text-slate-800">{formatCurrency(totalAmount)}</strong>).
-          </p>
+          <span className="rounded-lg bg-red-50 text-red-700 px-2.5 py-1 text-xs font-bold">
+            {formatCurrency(totalAmount)}
+          </span>
         </div>
 
         <div className="flex items-center gap-2">
