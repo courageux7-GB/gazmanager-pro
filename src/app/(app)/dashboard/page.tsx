@@ -9,7 +9,6 @@ import {
   AlertTriangle,
   FileDown,
   RefreshCw,
-  Package,
 } from "lucide-react";
 import { formatCurrency, formatDate } from "@/lib/format";
 import { downloadDailyReportPdf } from "@/lib/exports";
@@ -278,116 +277,13 @@ export default function DashboardPage() {
         </Link>
       </div>
 
-      {/* Graphique 7j + Alertes Stock Bas */}
-      <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
-        <div className="xl:col-span-2 rounded-2xl bg-white border border-slate-200 p-5 shadow-xs">
-          <h2 className="text-base font-semibold text-slate-900 mb-4">
-            Évolution des ventes (7 jours)
-          </h2>
-          <SalesChart labels={data.salesChart.labels} series={data.salesChart.series} />
-        </div>
-
-        <div className="rounded-2xl bg-white border border-slate-200 p-5 shadow-xs flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between gap-2 mb-4">
-              <h2 className="text-base font-semibold text-slate-900">Alertes de stock</h2>
-              <span
-                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold ${
-                  data.kpis.lowStockAlertsCount > 0
-                    ? "bg-red-50 text-red-700 border border-red-200/80"
-                    : "bg-emerald-50 text-emerald-700 border border-emerald-200/80"
-                }`}
-              >
-                <AlertTriangle className="h-3.5 w-3.5" />
-                {data.kpis.lowStockAlertsCount}
-              </span>
-            </div>
-
-            {data.lowGasStocks.length === 0 && data.lowAccessories.length === 0 ? (
-              <div className="rounded-xl bg-emerald-50/70 border border-emerald-100 p-6 text-center text-xs text-emerald-700 font-medium">
-                Aucune alerte active.
-              </div>
-            ) : (
-              <div className="space-y-3 max-h-72 overflow-y-auto pr-1">
-                {data.lowGasStocks.map((st) => {
-                  const ratio =
-                    st.alertThreshold > 0
-                      ? Math.min(100, Math.round((st.fullQuantity / st.alertThreshold) * 100))
-                      : 0;
-                  const critical = ratio <= 55;
-                  return (
-                    <div
-                      key={`g-${st.id}`}
-                      className="rounded-xl border border-slate-200/80 bg-slate-50/60 p-3 space-y-2"
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="min-w-0">
-                          <p className="text-xs font-bold text-slate-900 truncate">
-                            {st.brand.name} {st.format.label}
-                          </p>
-                          <p className="text-[11px] text-slate-500 truncate">{st.shop.name}</p>
-                        </div>
-                        <span
-                          className={`shrink-0 rounded-lg px-2 py-0.5 text-xs font-bold ${
-                            critical
-                              ? "bg-red-100 text-red-700"
-                              : "bg-amber-100 text-amber-800"
-                          }`}
-                        >
-                          {st.fullQuantity} / {st.alertThreshold} pl.
-                        </span>
-                      </div>
-                      <div className="h-1.5 w-full rounded-full bg-slate-200 overflow-hidden">
-                        <div
-                          className={`h-full rounded-full ${
-                            critical ? "bg-red-500" : "bg-amber-500"
-                          }`}
-                          style={{ width: `${Math.max(8, ratio)}%` }}
-                        />
-                      </div>
-                    </div>
-                  );
-                })}
-                {data.lowAccessories.map((acc) => (
-                  <div
-                    key={`a-${acc.id}`}
-                    className="rounded-xl border border-amber-200/70 bg-amber-50/40 p-3 flex items-center justify-between text-xs"
-                  >
-                    <div className="min-w-0 flex items-center gap-2">
-                      <Package className="h-4 w-4 text-amber-600 shrink-0" />
-                      <div className="min-w-0">
-                        <p className="font-semibold text-slate-900 truncate">{acc.name}</p>
-                        <p className="text-[11px] text-slate-500">
-                          Accessoire (seuil : {acc.alertThreshold})
-                        </p>
-                      </div>
-                    </div>
-                    <span className="shrink-0 rounded-lg bg-amber-100 text-amber-800 px-2 py-0.5 font-bold">
-                      {acc.stockQuantity}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-
-          <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-            <Link
-              href="/stocks"
-              className="font-semibold text-slate-600 hover:text-slate-900 transition-colors"
-            >
-              Voir tous les stocks
-            </Link>
-            <Link
-              href="/purchases"
-              className="inline-flex items-center gap-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 px-2.5 py-1.5 font-semibold transition-colors"
-            >
-              Approvisionner
-            </Link>
-          </div>
-        </div>
+      {/* Graphique 7j pleine largeur */}
+      <div className="rounded-2xl bg-white border border-slate-200 p-5 shadow-xs">
+        <h2 className="text-base font-semibold text-slate-900 mb-4">
+          Évolution des ventes (7 jours)
+        </h2>
+        <SalesChart labels={data.salesChart.labels} series={data.salesChart.series} />
       </div>
-
     </div>
   );
 }
