@@ -147,16 +147,19 @@ export async function POST(request: Request) {
       });
 
       if (updatedStock.fullQuantity <= updatedStock.alertThreshold) {
-        const admins = await tx.user.findMany({
-          where: { role: "SUPER_ADMIN" },
+        const recipients = await tx.user.findMany({
+          where: { role: { in: ["SUPER_ADMIN", "MANAGER"] } },
           select: { id: true },
         });
-        if (admins.length > 0) {
+        if (recipients.length > 0) {
+          const isOut = updatedStock.fullQuantity === 0;
           await tx.notification.createMany({
-            data: admins.map((a) => ({
-              userId: a.id,
-              title: "Alerte de stock critique",
-              message: `${shop.name} : ${brand.name} ${format.label} n'a plus que ${updatedStock.fullQuantity} bouteille(s) pleine(s) (seuil : ${updatedStock.alertThreshold}).`,
+            data: recipients.map((u) => ({
+              userId: u.id,
+              title: isOut ? "Rupture de stock" : "Alerte de stock critique",
+              message: isOut
+                ? `${shop.name} : ${brand.name} ${format.label} est en rupture totale (0 bouteille pleine).`
+                : `${shop.name} : ${brand.name} ${format.label} n'a plus que ${updatedStock.fullQuantity} bouteille(s) pleine(s) (seuil : ${updatedStock.alertThreshold}).`,
               type: "danger",
             })),
           });

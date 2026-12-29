@@ -75,10 +75,30 @@ export async function POST(request: Request) {
         },
       });
 
-      await tx.accessory.update({
+      const updatedAccessory = await tx.accessory.update({
         where: { id: accessoryId },
         data: { stockQuantity: { decrement: quantity } },
       });
+
+      if (updatedAccessory.stockQuantity <= updatedAccessory.alertThreshold) {
+        const recipients = await tx.user.findMany({
+          where: { role: { in: ["SUPER_ADMIN", "MANAGER"] } },
+          select: { id: true },
+        });
+        if (recipients.length > 0) {
+          const isOut = updatedAccessory.stockQuantity === 0;
+          await tx.notification.createMany({
+            data: recipients.map((u) => ({
+              userId: u.id,
+              title: isOut ? "Rupture de stock accessoire" : "Stock faible accessoire",
+              message: isOut
+                ? `${updatedAccessory.name} est en rupture totale (0 en stock).`
+                : `${updatedAccessory.name} n'a plus que ${updatedAccessory.stockQuantity} unité(s) en stock (seuil : ${updatedAccessory.alertThreshold}).`,
+              type: "danger",
+            })),
+          });
+        }
+      }
 
       return created;
     });
