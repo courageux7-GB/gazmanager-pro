@@ -2,16 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import {
-  Flame,
-  Lock,
-  Mail,
-  ArrowRight,
-  AlertCircle,
-  ShieldCheck,
-  Store,
-  ClipboardCheck,
-} from "lucide-react";
+import { Flame, Lock, Mail, ArrowRight, AlertCircle } from "lucide-react";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -45,12 +36,6 @@ export default function LoginPage() {
       setError("Impossible de joindre le serveur.");
       setLoading(false);
     }
-  }
-
-  function fillDemo(demoEmail: string) {
-    setEmail(demoEmail);
-    setPassword("password");
-    setError(null);
   }
 
   return (
@@ -96,7 +81,7 @@ export default function LoginPage() {
         </div>
 
         <p className="relative z-10 text-xs text-slate-400">
-          GazManager Pro — Architecture Serverless Next.js + TiDB Cloud
+          GazManager Pro — Gestion Multi-Boutiques de Distribution de Gaz
         </p>
       </div>
 
@@ -139,7 +124,7 @@ export default function LoginPage() {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="admin@gazmanager.com"
+                    placeholder="nom@entreprise.com"
                     className="w-full rounded-xl border border-slate-300 bg-white pl-10 pr-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15"
                   />
                 </div>
@@ -171,47 +156,6 @@ export default function LoginPage() {
                 {!loading && <ArrowRight className="h-4 w-4" />}
               </button>
             </form>
-
-            <div className="mt-6 pt-6 border-t border-slate-100">
-              <p className="text-xs font-medium uppercase tracking-wider text-slate-400 mb-3">
-                Comptes de démonstration (mot de passe : password)
-              </p>
-              <div className="space-y-2">
-                <button
-                  type="button"
-                  onClick={() => fillDemo("admin@gazmanager.com")}
-                  className="w-full flex items-center gap-3 rounded-xl border border-slate-200 hover:border-blue-300 hover:bg-blue-50/50 px-3 py-2 text-left transition-colors cursor-pointer"
-                >
-                  <ShieldCheck className="h-4 w-4 text-blue-600 shrink-0" />
-                  <div className="min-w-0">
-                    <p className="text-xs font-semibold text-slate-800">Super Administrateur</p>
-                    <p className="text-[11px] text-slate-500">admin@gazmanager.com</p>
-                  </div>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => fillDemo("manager@gazmanager.com")}
-                  className="w-full flex items-center gap-3 rounded-xl border border-slate-200 hover:border-blue-300 hover:bg-blue-50/50 px-3 py-2 text-left transition-colors cursor-pointer"
-                >
-                  <Store className="h-4 w-4 text-emerald-600 shrink-0" />
-                  <div className="min-w-0">
-                    <p className="text-xs font-semibold text-slate-800">Manager Opérationnel</p>
-                    <p className="text-[11px] text-slate-500">manager@gazmanager.com</p>
-                  </div>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => fillDemo("superviseur@gazmanager.com")}
-                  className="w-full flex items-center gap-3 rounded-xl border border-slate-200 hover:border-blue-300 hover:bg-blue-50/50 px-3 py-2 text-left transition-colors cursor-pointer"
-                >
-                  <ClipboardCheck className="h-4 w-4 text-amber-600 shrink-0" />
-                  <div className="min-w-0">
-                    <p className="text-xs font-semibold text-slate-800">Superviseur Terrain (Audits)</p>
-                    <p className="text-[11px] text-slate-500">superviseur@gazmanager.com</p>
-                  </div>
-                </button>
-              </div>
-            </div>
           </div>
         </div>
       </div>
