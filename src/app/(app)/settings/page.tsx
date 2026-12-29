@@ -141,8 +141,8 @@ export default function SettingsPage() {
             </button>
           </form>
 
-          <div className="rounded-2xl bg-white border border-slate-200 overflow-hidden">
-            <table className="w-full text-sm text-left">
+          <div className="rounded-2xl bg-white border border-slate-200 overflow-x-auto">
+            <table className="w-full text-sm text-left min-w-[540px]">
               <thead className="bg-slate-50 text-xs uppercase text-slate-500 border-b">
                 <tr>
                   <th className="px-5 py-3">Nom</th>
@@ -229,7 +229,7 @@ export default function SettingsPage() {
             </button>
           </form>
 
-          <div className="rounded-2xl bg-white border border-slate-200 overflow-hidden max-w-xl">
+          <div className="rounded-2xl bg-white border border-slate-200 overflow-x-auto max-w-xl">
             <table className="w-full text-sm text-left">
               <thead className="bg-slate-50 text-xs uppercase text-slate-500 border-b">
                 <tr>
@@ -304,7 +304,7 @@ export default function SettingsPage() {
             </button>
           </form>
 
-          <div className="rounded-2xl bg-white border border-slate-200 overflow-hidden max-w-xl">
+          <div className="rounded-2xl bg-white border border-slate-200 overflow-x-auto max-w-xl">
             <table className="w-full text-sm text-left">
               <thead className="bg-slate-50 text-xs uppercase text-slate-500 border-b">
                 <tr>
@@ -416,8 +416,8 @@ export default function SettingsPage() {
             </button>
           </form>
 
-          <div className="rounded-2xl bg-white border border-slate-200 overflow-hidden">
-            <table className="w-full text-sm text-left">
+          <div className="rounded-2xl bg-white border border-slate-200 overflow-x-auto">
+            <table className="w-full text-sm text-left min-w-[540px]">
               <thead className="bg-slate-50 text-xs uppercase text-slate-500 border-b">
                 <tr>
                   <th className="px-5 py-3">Marque</th>
@@ -501,8 +501,8 @@ export default function SettingsPage() {
             </button>
           </form>
 
-          <div className="rounded-2xl bg-white border border-slate-200 overflow-hidden">
-            <table className="w-full text-sm text-left">
+          <div className="rounded-2xl bg-white border border-slate-200 overflow-x-auto">
+            <table className="w-full text-sm text-left min-w-[540px]">
               <thead className="bg-slate-50 text-xs uppercase text-slate-500 border-b">
                 <tr>
                   <th className="px-5 py-3">Nom</th>
